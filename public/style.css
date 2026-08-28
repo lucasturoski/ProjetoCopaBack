@@ -1,0 +1,123 @@
+/* Visual base and responsive layout for the Copa dashboard. */
+:root {
+	--night: #0d0826;
+	--night-soft: #171238;
+	--pink: #ff3366;
+	--pink-soft: #ffe5ed;
+	--green: #00a94f;
+	--green-soft: #e3faed;
+	--ice: #f4f4f9;
+	--ink: #17152b;
+	--line: rgba(13, 8, 38, 0.13);
+	--shadow: 0 12px 28px rgba(13, 8, 38, 0.12);
+}
+
+* { box-sizing: border-box; }
+
+html { background: var(--ice); }
+
+body {
+	margin: 0;
+	color: var(--ink);
+	background: radial-gradient(circle at 100% 0, rgba(255, 51, 102, 0.12), transparent 28rem), linear-gradient(145deg, #f4f4f9 0%, #ffffff 50%, #edf9f2 100%);
+}
+
+header {
+	position: sticky;
+	top: 0;
+	z-index: 10;
+	min-height: 88px;
+	border-bottom: 4px solid var(--pink);
+	box-shadow: 0 6px 18px rgba(13, 8, 38, 0.18);
+}
+
+header > a { color: var(--ice); text-decoration: none; transition: transform 180ms ease; }
+header > a:hover { transform: translateY(-2px); }
+header img { object-fit: contain; filter: drop-shadow(0 3px 0 var(--green)); }
+
+nav a,
+nav button {
+	color: var(--ice);
+	border: 0;
+	border-radius: 4px;
+	background: transparent;
+	font: inherit;
+	text-decoration: none;
+	transition: color 180ms ease, background-color 180ms ease, transform 180ms ease;
+}
+
+nav a:hover,
+nav button:hover,
+nav button:focus-visible {
+	color: var(--night);
+	background: var(--green);
+	outline: none;
+	transform: translateY(-2px);
+}
+
+main { width: 100%; max-width: 1320px; margin: 0 auto; }
+
+main > section,
+.dynamic-section {
+	overflow: hidden;
+	border: 1px solid var(--line);
+	border-radius: 8px;
+	background: rgba(255, 255, 255, 0.86);
+	box-shadow: var(--shadow);
+	animation: rise-in 500ms ease both;
+}
+
+main > section h2,
+.dynamic-section > div:first-child { border-left: 8px solid var(--green); }
+main > section p,
+main > section ul { color: #37344b; }
+main > section li::marker { color: var(--pink); }
+
+.dynamic-section > div:last-child {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+	gap: 16px;
+	padding: 24px;
+}
+
+.dynamic-section > div:last-child > div {
+	min-height: 170px;
+	border: 1px solid var(--line);
+	border-top: 4px solid var(--pink);
+	border-radius: 6px;
+	background: #fff;
+	box-shadow: 0 5px 14px rgba(13, 8, 38, 0.08);
+	transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.dynamic-section > div:last-child > div:hover { box-shadow: 0 10px 22px rgba(13, 8, 38, 0.15); transform: translateY(-4px); }
+
+.dynamic-section img,
+.selecoes_flag {
+	width: 34px;
+	height: 24px;
+	object-fit: cover;
+	border: 1px solid var(--line);
+	border-radius: 2px;
+}
+
+.grupo_card { align-self: stretch; margin: 0; padding: 8px; color: var(--night); background: var(--green); font-size: 1.35rem; text-align: center; }
+
+.card_selecoes { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 10px 12px; padding: 16px; }
+.selecoes_sigla { font-weight: 700; letter-spacing: 0.04em; }
+footer { margin-top: auto; border-top: 4px solid var(--green); }
+
+@keyframes rise-in {
+	from { opacity: 0; transform: translateY(10px); }
+	to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 640px) {
+	header { position: relative; flex-direction: column; gap: 12px; padding: 14px 18px; }
+	header > a { width: auto; }
+	header h1 { font-size: 1.05rem; }
+	nav { width: 100%; justify-content: center; gap: 8px; }
+	main { padding: 20px 14px; }
+	main > section p, main > section ul { margin: 20px; }
+	.dynamic-section > div:last-child { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 14px; }
+}
